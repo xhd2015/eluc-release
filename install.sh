@@ -365,17 +365,22 @@ tag="v${tag_of_file%%-*}"
 
 if [[ -z "$remote_sha" ]]; then
     echo "warning: ${file} is not listed in SHA256SUMS; the download cannot be verified" >&2
-elif [[ -z "$local_sha" ]]; then
-    echo "warning: neither shasum nor sha256sum is installed; cannot compare digests" >&2
-elif [[ "$installed_tag" == "$tag" && "$local_sha" == "$remote_sha" ]]; then
-    echo "eluc at ${bin_path} is already the latest (${tag}); digest matches, nothing to download"
-    ensure_local_bin_on_path "$dest_dir" || true
-    echo "To get started, run:"
-    echo "  eluc server"
-    echo "then open the URL it prints (http://localhost:8422 by default)"
-    exit 0
-elif [[ "$installed_tag" == "$tag" ]]; then
-    echo "eluc at ${bin_path} (${tag}) does not match the release digest; reinstalling…"
+elif [[ -e "$bin_path" ]]; then
+    # Something is already installed: that is the one case a digest decides
+    # whether to download again. With no hash tool the comparison is impossible,
+    # so the warning says so and the install goes ahead.
+    if [[ -z "$local_sha" ]]; then
+        echo "warning: neither shasum nor sha256sum is installed; cannot compare digests" >&2
+    elif [[ "$installed_tag" == "$tag" && "$local_sha" == "$remote_sha" ]]; then
+        echo "eluc at ${bin_path} is already the latest (${tag}); digest matches, nothing to download"
+        ensure_local_bin_on_path "$dest_dir" || true
+        echo "To get started, run:"
+        echo "  eluc server"
+        echo "then open the URL it prints (http://localhost:8422 by default)"
+        exit 0
+    elif [[ "$installed_tag" == "$tag" ]]; then
+        echo "eluc at ${bin_path} (${tag}) does not match the release digest; reinstalling…"
+    fi
 fi
 
 tmp_dir=$(mktemp -d)
