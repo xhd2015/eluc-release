@@ -35,12 +35,12 @@ phone.
 
 1. **Add a topic.** The board groups sessions under topics you name.
 
-   <img src="docs/images/orchestrator-topic.png" alt="Add topic: a new card on the board" width="390">
+   <img src="docs/images/orchestrator-topic.png" alt="Orchestrator board: the new Release notes topic card, inside it the empty THREADS and QUEUE sections" width="390">
 
 2. **Add a TODO to its queue.** The TODO belongs to a project; the queue lists
    what is still open, what was created and what is done.
 
-   <img src="docs/images/orchestrator-todo.png" alt="Add TODO: the line lands in the topic queue" width="390">
+   <img src="docs/images/orchestrator-todo.png" alt="Orchestrator board: the TODO listed in the Release notes queue, tagged with its project" width="390">
 
 3. **Send the TODO to a New Agent.** The send sheet names the TODO, the agent
    runner that will run it and the working directory it starts in; **Create and
