@@ -42,18 +42,18 @@ phone.
 
    <img src="docs/images/orchestrator-todo.png" alt="Add TODO: the line lands in the topic queue" width="390">
 
-3. **Send the TODO to a New Agent.** The send sheet shows the agent runner and
-   the working directory it will start in; the TODO text lands in the new
-   session's composer, ready to go.
+3. **Send the TODO to a New Agent.** The send sheet names the TODO, the agent
+   runner that will run it and the working directory it starts in; **Create and
+   send** opens the session with the TODO text already in its composer.
 
-   <img src="docs/images/orchestrator-send.png" alt="Send to composer: New Agent with the runner and working directory" width="390">
+   <img src="docs/images/orchestrator-send.png" alt="Send sheet: New Agent for the TODO, with the Agent runner and Project directory fields and Create and send" width="390">
 
-4. **The agent finishes.** Its session settles into **Finished**, the answer is
-   in the transcript above the composer, and the topic card tells you at a glance
-   that nothing is still running.
+4. **The agent finishes.** Its session settles into **Finished** — the chips read
+   Finished · 1 and Running · 0 — and the topic card shows the session it ran and
+   the TODO it came from.
 
-   <img src="docs/images/orchestrator-finished.png" alt="Orchestrator board: the agent finished, one session in Finished">
-   <img src="docs/images/orchestrator-finished-mobile.png" alt="The same board on a phone" width="390">
+   <img src="docs/images/orchestrator-finished.png" alt="Orchestrator board: chips Finished · 1 and Running · 0, the Release notes topic card holding the finished session">
+   <img src="docs/images/orchestrator-finished-mobile.png" alt="The same finished board on a phone" width="390">
 
 ## Installation
 
