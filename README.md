@@ -1,0 +1,87 @@
+# eluc
+
+**eluc** is an Agent Orchestrator: a local console that runs, watches and steers
+many coding-agent sessions at once. Sessions are grouped under topics on one
+board, work that waits lives in a TODO queue, and each session opens a
+conversation you can read, answer and preview files in — from a laptop or a
+phone.
+
+<img src="docs/images/landing.png" alt="Landing: ask anything in the composer, or open the board" width="390">
+
+## Features
+
+- **Multiple agent runners** — one installation drives several agent runners,
+  each with its own models, reasoning effort and credentials: `dsh-go`, `dsh` and
+  `codex` ship as runner rows you can enable, disable or point at another home.
+  The model list is the runner's own, so picking a model picks the runner that
+  can run it. New Agent, the home page chat and the quick chat all start from the
+  same remembered runner and model.
+- **Slack notifications** — let eluc post to Slack when a session finishes,
+  waits for you, errors or is aborted (`eluc server --enable-slack-notification`,
+  webhook and channel in Settings › Slack).
+- **Topic board** — every session grouped under a topic, with counts for
+  Running / Finished / Idle, a bulk menu per chip, and a preview that opens over
+  the board without losing your place.
+- **TODO queue on each topic** — add, edit, reorder, pin, attach and **send** a
+  TODO to an agent, either into a running session or to a brand-new one, with
+  the TODO text staged in that session's composer.
+- **Session previews** — transcript with tool calls and images, questions and
+  approval cards, a file preview with download, a terminal and a command runner
+  bound to the same checkout.
+- **Mobile first** — every page works at 390px: drawers instead of sidebars,
+  sheets instead of hover menus, touch-sized controls.
+
+## Orchestrator, in four steps
+
+1. **Add a topic.** The board groups sessions under topics you name.
+
+   <img src="docs/images/orchestrator-topic.png" alt="Add topic: a new card on the board" width="390">
+
+2. **Add a TODO to its queue.** The TODO belongs to a project; the queue lists
+   what is still open, what was created and what is done.
+
+   <img src="docs/images/orchestrator-todo.png" alt="Add TODO: the line lands in the topic queue" width="390">
+
+3. **Send the TODO to a New Agent.** The send sheet shows the agent runner and
+   the working directory it will start in; the TODO text lands in the new
+   session's composer, ready to go.
+
+   <img src="docs/images/orchestrator-send.png" alt="Send to composer: New Agent with the runner and working directory" width="390">
+
+4. **The agent finishes.** Its session settles into **Finished**, the answer is
+   in the transcript above the composer, and the topic card tells you at a glance
+   that nothing is still running.
+
+   <img src="docs/images/orchestrator-finished.png" alt="Orchestrator board: the agent finished, one session in Finished">
+   <img src="docs/images/orchestrator-finished-mobile.png" alt="The same board on a phone" width="390">
+
+## Installation
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/xhd2015/eluc-release/master/install.sh | bash
+```
+
+Pin a version:
+
+```sh
+INSTALL_TAG=v0.0.1 bash install.sh
+```
+
+Supported platforms: macOS and Linux, `amd64` and `arm64`.
+
+The script installs `eluc` into `~/.local/bin` and adds `~/.local/bin` to your
+shell profile when it is not on `PATH` yet. Run it again and it compares the
+installed release with the latest one: when the version is the same and the
+SHA-256 matches the release's `SHA256SUMS`, nothing is downloaded.
+
+Then start it:
+
+```sh
+eluc server
+```
+
+Open the URL it prints (`http://localhost:8422` by default).
+
+## License
+
+MIT — see [LICENSE](LICENSE).
