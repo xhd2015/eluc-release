@@ -11,11 +11,16 @@ phone.
 ## Features
 
 - **Multiple agent runners** — one installation drives several agent runners,
-  each with its own models, reasoning effort and credentials: `dsh-go`, `dsh` and
-  `codex` ship as runner rows you can enable, disable or point at another home.
+  each with its own models, reasoning effort and credentials: `dsh-go`, `dsh`,
+  `codex` and `claude-code` ship as runner rows you can enable, disable or point
+  at another home.
   The model list is the runner's own, so picking a model picks the runner that
   can run it. New Agent, the home page chat and the quick chat all start from the
   same remembered runner and model.
+- **Servers** — one installation sees every eluc server this machine knows. The
+  header switcher and its Servers page show each server's CPU, memory, swap and
+  disk, the apps running on it with Start / Close / Quit, and its process table;
+  switching moves the page to another server without losing your place.
 - **Slack notifications** — let eluc post to Slack when a session finishes,
   waits for you, errors or is aborted (`eluc server --enable-slack-notification`,
   webhook and channel in Settings › Slack).
@@ -25,9 +30,17 @@ phone.
 - **TODO queue on each topic** — add, edit, reorder, pin, attach and **send** a
   TODO to an agent, either into a running session or to a brand-new one, with
   the TODO text staged in that session's composer.
+- **Git status board** — the projects list opens a board of the selected
+  repositories: their main checkout state and worktree count, the recent commits
+  and tags aligned by full SHA, a Fetch & Rebase & Sync on each cell, extra
+  servers to compare against, and repositories discovered by scanning a
+  directory.
 - **Session previews** — transcript with tool calls and images, questions and
   approval cards, a file preview with download, a terminal and a command runner
   bound to the same checkout.
+- **Side chat** — a session can open a side conversation answered by the same
+  runner in the same workspace, inheriting the thread so far while the original
+  session stays usable.
 - **Mobile first** — every page works at 390px: drawers instead of sidebars,
   sheets instead of hover menus, touch-sized controls.
 
@@ -64,7 +77,7 @@ curl -fsSL https://raw.githubusercontent.com/xhd2015/eluc-release/master/install
 Pin a version:
 
 ```sh
-INSTALL_TAG=v0.0.1 bash install.sh
+INSTALL_TAG=v0.0.21 bash install.sh
 ```
 
 Supported platforms: macOS and Linux, `amd64` and `arm64`.
